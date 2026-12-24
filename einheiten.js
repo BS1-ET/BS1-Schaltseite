@@ -24,7 +24,8 @@ const KLASSEN=[
    {id:"EIE11-IET-Lernfit:gf",n:"Thema 2 · Gefahren des elektrischen Stroms",offen:true}]}]},
  {k:"eie12",n:"EIE 12",g:[
   {t:"Lernsituationen GuS",e:[
-   {id:"EIE12-GuS-01-BMA-Kunsthaus",n:"GuS 01 · Brandmeldeanlage im Kunsthaus",z:"passendes Lernfit-Thema: GuS 1",offen:true}]},
+   {id:"EIE12-GuS-01-BMA-Kunsthaus",n:"GuS 01 · Brandmeldeanlage im Kunsthaus",z:"passendes Lernfit-Thema: GuS 1",offen:true},
+   {id:"EIE12-GuS-03-GMA-Campingplatz",n:"GuS 03 · Campingplatz „Weiherblick“ rüstet nach",z:"passendes Lernfit-Thema: GuS 3"}]},
   {t:"Lernsituationen ÜuK",e:[
    {id:"EIE12-UeK-01-DVBS-Wagner",n:"UeK 01 · Satellitenempfang für Familie Wagner",z:"passendes Lernfit-Thema: ÜuK 2"},
    {id:"EIE12-UeK-02-DVBC-Lindenweg",n:"UeK 02 · Störung im Wohnhaus Lindenweg 8",z:"passendes Lernfit-Thema: ÜuK 3"},
@@ -34,7 +35,8 @@ const KLASSEN=[
    {id:"EIE12-UeK-06-Projekt-Vereinshaus",n:"UeK 06 · Abschlussprojekt Haus der Vereine"}]},
   {t:"Lernfit GuS",e:[
    {id:"EIE12-GuS-Lernfit:bma",n:"Thema 1 · Brandmeldeanlagen",z:"gehört zu GuS 01",offen:true},
-   {id:"EIE12-GuS-Lernfit:ema",n:"Thema 2 · Einbruchmeldeanlagen"}]},
+   {id:"EIE12-GuS-Lernfit:ema",n:"Thema 2 · Einbruchmeldeanlagen"},
+   {id:"EIE12-GuS-Lernfit:gma",n:"Thema 3 · Gefahrenmeldeanlagen: Überfall, Gas und Wasser",z:"gehört zu GuS 03"}]},
   {t:"Lernfit ÜuK",e:[
    {id:"EIE12-UeK-Lernfit:ant",n:"Thema 1 · Grundlagen der Antennentechnik",offen:true},
    {id:"EIE12-UeK-Lernfit:sat",n:"Thema 2 · Satellitenempfang DVB-S/S2",z:"gehört zu UeK 01"},
