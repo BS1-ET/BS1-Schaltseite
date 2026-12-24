@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://ofcxwfleflwrfcuqscdg.supabase.co; base-uri 'none'; form-action 'self'">
+<title>Schaltseite · BS1 Bayreuth</title>
+<style>
+:root{--schule:#1565c0;--hell:#e3f2fd;--linie:#d0d7e2;--gruen:#2e7d32;--grau:#5b6472;--gelb:#f9a825;--gelb-hell:#fff8e1;--rot:#C62828;--rot-hell:#fdecea}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#202124;background:#f5f7fa;line-height:1.45}
+header{background:var(--schule);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+section{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:18px;color:var(--schule)}
+.klein{font-size:13px;color:var(--grau);margin:0}
+.hinweis{background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.warn{background:var(--rot-hell);border:1px solid var(--rot);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.zeile{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--linie)}
+.zeile:first-child{border-top:0}
+.zeile .t{flex:1;min-width:0}.zeile b{display:block;font-size:16px}
+.zeile a{color:var(--schule)}
+.schalter{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;min-height:48px;background:none;border:0;padding:4px;cursor:pointer;font:bold 13px Arial,sans-serif;color:var(--grau)}
+.schalter i{width:56px;height:30px;border-radius:15px;background:#7b8494;position:relative;transition:background .15s}
+.schalter i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.schalter[aria-checked=true]{color:var(--gruen)}.schalter[aria-checked=true] i{background:var(--gruen)}
+.schalter[aria-checked=true] i:after{transform:translateX(26px)}
+.schalter:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+.btn{font-size:15px;padding:9px 14px;border-radius:6px;border:1px solid var(--schule);background:#fff;color:var(--schule);cursor:pointer}
+.btn.voll{background:var(--schule);color:#fff}
+input{font-size:16px;padding:8px 10px;border:1px solid #7b8494;border-radius:6px;width:100%;max-width:320px;margin:0 8px 8px 0}
+ul{margin:6px 0 0;padding-left:20px}
+.sicht{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}.sicht h3{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linie)}th{background:var(--hell)}
+textarea{width:100%;height:110px;font:13px monospace;margin-top:10px}
+@media(max-width:560px){.sicht{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}header .btn{border-color:#fff}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 4px}label.wahl{display:flex;align-items:center;gap:8px;font-weight:normal}label.wahl input{width:20px;height:20px;margin:0}
+.link{background:none;border:0;padding:10px 0;color:var(--schule);font:15px Arial,sans-serif;text-decoration:underline;cursor:pointer}
+.gut{background:#e8f5e9;border:1px solid var(--gruen);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+.klassen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.klassen button{min-height:44px}.klassen button[aria-pressed=true]{background:var(--schule);color:#fff}
+.vorschlag{font:bold 17px Consolas,monospace;background:var(--hell);border-radius:6px;padding:10px 12px;margin:8px 0;word-break:break-all;user-select:all}
+#anm input,#mail input,#neu input{max-width:420px}
+</style>
+</head>
+<body>
+<header><div><h1>Schaltseite</h1><p>BS1 Bayreuth · Lernsituationen und Lernfit freischalten</p></div><button class="btn" id="ab" hidden>Abmelden</button></header>
+<main>
+<div id="meldung" role="alert"></div>
+<section id="anm" hidden><h2>Anmelden</h2><p class="klein">Nur für die Lehrkraft.</p>
+ <form id="fAnm"><label for="email">E-Mail</label><input type="email" id="email" autocomplete="username" required>
+ <label for="pw">Passwort</label><input type="password" id="pw" autocomplete="current-password" required>
+ <label class="wahl"><input type="checkbox" id="bleib"> Auf diesem Gerät angemeldet bleiben (nur auf eigenen Geräten)</label>
+ <p><button class="btn voll">Anmelden</button></p></form>
+ <button class="link" id="zuMail">Passwort vergessen oder ändern</button></section>
+<section id="mail" hidden><h2>Passwort vergessen oder ändern</h2><p class="klein">Du bekommst eine E-Mail mit einem Link. Erst damit lässt sich ein neues Passwort festlegen.</p>
+ <form id="fMail"><label for="email2">E-Mail</label><input type="email" id="email2" autocomplete="username" required><p><button class="btn voll">Link anfordern</button></p></form>
+ <button class="link" id="zuAnm">Zurück zur Anmeldung</button></section>
+<section id="neu" hidden><h2>Neues Passwort festlegen</h2><p class="klein">Mindestens 14 Zeichen. Am einfachsten nimmst du den Vorschlag und speicherst ihn im Passwort-Manager.</p>
+ <p><button class="btn" id="vor" type="button">Sicheres Passwort vorschlagen</button></p><div id="vText"></div>
+ <form id="fNeu"><input type="email" id="email3" autocomplete="username" hidden><label for="n1">Neues Passwort</label><input type="password" id="n1" autocomplete="new-password" minlength="14" required>
+ <label for="n2">Neues Passwort wiederholen</label><input type="password" id="n2" autocomplete="new-password" minlength="14" required><p><button class="btn voll">Passwort speichern</button></p></form></section>
+<div id="inhalt" hidden>
+<div class="klassen" id="klassen" role="group" aria-label="Klasse"></div>
+<div id="gruppen"></div>
+<section><h2>Das sieht die Klasse</h2><div class="sicht" id="sicht" aria-live="polite"></div></section>
+<section><h2>Protokoll für die Jahresplanung</h2><p class="klein">Jeder Klick mit Datum. Zum Eintragen den Text kopieren und in den Chat mit Claude einfügen.</p><div id="prot"></div></section>
+<button class="link" id="pwAendern">Passwort ändern</button>
+</div>
+</main>
+<script src="einheiten.js"></script>
+<script>
+const URL_="https://ofcxwfleflwrfcuqscdg.supabase.co", KEY="sb_publishable_MU5yatFMkOrxqi5P4X8YJQ_RCU8BCpr", SEITE=location.origin+location.pathname, SP="bs1-schaltseite";
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let S=null, D={stand:{},protokoll:[]}, K=KLASSEN[0].k;
+/* ---------- Anmeldung (Supabase Auth). Das Passwort wird nie gespeichert. ---------- */
+const store=()=>S&&S.bleib?localStorage:sessionStorage;
+function merken(){try{localStorage.removeItem(SP);sessionStorage.removeItem(SP);if(S)store().setItem(SP,JSON.stringify(S));}catch(e){}}
+try{S=JSON.parse(sessionStorage.getItem(SP)||localStorage.getItem(SP))}catch(e){}
+async function auth(pfad,methode,daten,token){
+ const r=await fetch(URL_+"/auth/v1/"+pfad,{method:methode,headers:{apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:daten?JSON.stringify(daten):undefined});
+ const j=await r.json().catch(()=>({})); if(!r.ok){const e=new Error(j.error_code||j.msg||"HTTP "+r.status);e.status=r.status;e.code=j.error_code;throw e;} return j;}
+function sitzung(j,bleib){S={a:j.access_token,r:j.refresh_token,bis:Date.now()+(j.expires_in||3600)*1000,bleib};merken();}
+async function token(){
+ if(!S)throw Object.assign(new Error("keine Sitzung"),{status:401});
+ if(Date.now()>S.bis-60000){try{sitzung(await auth("token?grant_type=refresh_token","POST",{refresh_token:S.r}),S.bleib);}catch(e){if(e.status&&e.status<500&&e.status!==429){S=null;merken();e.status=401;}throw e;}}
+ return S.a;}
+async function rpc(fn,a){const t=await token();const r=await fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(a||{})});if(!r.ok)throw Object.assign(new Error("HTTP "+r.status),{status:r.status});return r.json();}
+const melden=(t,gut)=>{$("#meldung").innerHTML=t?`<p class="${gut?"gut":"warn"}" style="margin:0 0 14px">${esc(t)}</p>`:"";if(t)scrollTo(0,0);};
+function zeige(id){["anm","mail","neu","inhalt"].forEach(x=>$("#"+x).hidden=x!==id);$("#ab").hidden=id!=="inhalt";}
+const NETZ="Keine Verbindung zum Server. Prüfe das Internet und versuche es noch einmal.";
+async function laden(){
+ if(!S)return zeige("anm");
+ try{const r=await rpc("bs1_frei_lehrer");
+  if(!r.ok){S=null;merken();zeige("anm");return melden("Dieses Konto darf nicht schalten.");}
+  D=r;zeige("inhalt");zeichnen();
+ }catch(e){if(e.status===401||e.status===403){S=null;merken();zeige("anm");melden("Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.");}else{zeige("anm");melden(NETZ);}}
+}
+function mitKnopf(form,fn){$(form).addEventListener("submit",async e=>{e.preventDefault();const b=$(form+" .voll");b.disabled=true;try{await fn();}finally{b.disabled=false;}});}
+mitKnopf("#fAnm",async()=>{
+ try{const j=await auth("token?grant_type=password","POST",{email:$("#email").value.trim(),password:$("#pw").value});$("#pw").value="";sitzung(j,$("#bleib").checked);melden("");await laden();}
+ catch(e){melden(e.status===429?"Zu viele Versuche. Warte ein paar Minuten.":e.status&&e.status<500?"E-Mail oder Passwort stimmt nicht.":NETZ);}
+});
+mitKnopf("#fMail",async()=>{
+ try{await auth("recover?redirect_to="+encodeURIComponent(SEITE),"POST",{email:$("#email2").value.trim()});melden("Wenn diese Adresse hinterlegt ist, kommt gleich eine E-Mail mit einem Link. Schau auch im Spam-Ordner nach.",true);}
+ catch(e){melden(e.status===429?"Es wurden gerade schon E-Mails verschickt. Versuche es in einer Stunde noch einmal.":e.status&&e.status<500?"An diese Adresse kann keine E-Mail geschickt werden.":NETZ);}
+});
+let rec=null;
+mitKnopf("#fNeu",async()=>{
+ const p=$("#n1").value; if(p!==$("#n2").value)return melden("Die beiden Passwörter sind nicht gleich.");
+ try{await auth("user","PUT",{password:p},rec);await auth("logout?scope=global","POST",null,rec).catch(()=>{});rec=null;S=null;merken();$("#n1").value=$("#n2").value="";$("#vText").innerHTML="";zeige("anm");melden("Dein neues Passwort ist gespeichert. Melde dich jetzt damit an.",true);}
+ catch(e){melden(e.code==="same_password"?"Das ist dein altes Passwort. Bitte nimm ein neues.":e.code==="weak_password"?"Dieses Passwort ist zu schwach. Nimm am besten den Vorschlag.":e.status===401||e.status===403?"Der Link ist abgelaufen. Fordere einen neuen an.":e.status?"Das Passwort wurde nicht gespeichert. Versuche es noch einmal.":NETZ);}
+});
+$("#vor").onclick=()=>{const Z="abcdefghjkmnpqrstuvwxyz23456789",o=[];while(o.length<20){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<Z.length*8)o.push(Z[b%Z.length]);}
+ const v=o.join("").match(/.{4}/g).join("-");$("#n1").value=$("#n2").value=v;$("#vText").innerHTML=`<div class="vorschlag">${v}</div><p class="klein">Der Vorschlag steht schon in beiden Feldern. Speichere ihn im Passwort-Manager, bevor du weitermachst.</p>`;};
+const zuMail=()=>{$("#email2").value=$("#email").value;melden("");zeige("mail");};
+$("#zuMail").onclick=zuMail;$("#pwAendern").onclick=zuMail;$("#zuAnm").onclick=()=>{melden("");S?laden():zeige("anm");};
+$("#ab").onclick=async()=>{const t=S&&S.a;S=null;merken();D={stand:{},protokoll:[]};zeige("anm");melden("Du bist abgemeldet.",true);if(t)auth("logout?scope=local","POST",null,t).catch(()=>{});};
+/* ---------- Schalten ---------- */
+const klasse=()=>KLASSEN.find(x=>x.k===K), alle=()=>klasse().g.flatMap(g=>g.e);
+const offen=x=>{const v=(D.stand[K]||{})[x.id];return typeof v==="boolean"?v:!!x.offen;};
+const prot=()=>D.protokoll.filter(p=>p.klasse===K), name=id=>(alle().find(a=>a.id===id)||{n:id}).n;
+const datum=z=>new Date(z).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}), uhr=z=>new Date(z).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+async function schalten(id,btn){
+ const k=K,x=alle().find(a=>a.id===id),neu=!offen(x);btn.disabled=true;
+ try{const r=await rpc("bs1_frei_setzen",{p_klasse:k,p_id:id,p_offen:neu});if(!r.ok)throw 0;(D.stand[k]=D.stand[k]||{})[id]=neu;D.protokoll.push({klasse:k,id,offen:neu,zeit:new Date().toISOString()});melden("");}
+ catch(e){if(e&&e.status===401)return laden().then(()=>{if(!S){zeige("anm");melden("Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.");}});melden("„"+x.n+"“ wurde nicht umgeschaltet. Versuche es noch einmal.");}
+ zeichnen();document.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true});
+}
+function zeile(x){const o=offen(x),l=[...prot()].reverse().find(p=>p.id===x.id),info=[x.z,l?`${o?"offen":"gesperrt"} seit ${datum(l.zeit)}`:""].filter(Boolean).map(esc);
+ info.push(`<a href="https://bs1-et.github.io/${x.id.split(":")[0]}/${o?"":"?L1"}" target="_blank" rel="noopener">ansehen</a>`);
+ return `<div class="zeile"><div class="t"><b>${esc(x.n)}</b><p class="klein">${info.join(" · ")}</p></div><button class="schalter" role="switch" aria-checked="${o}" aria-label="${esc(x.n)}" data-id="${x.id}"><i></i>${o?"offen":"gesperrt"}</button></div>`;}
+const text=()=>`Freischaltungen ${klasse().n}\n`+prot().map(p=>`${datum(p.zeit)} ${uhr(p.zeit)};${p.offen?"offen":"gesperrt"};${name(p.id)}`).join("\n");
+function zeichnen(){
+ $("#klassen").innerHTML=KLASSEN.map(x=>`<button class="btn" data-k="${x.k}" aria-pressed="${x.k===K}">${x.n}</button>`).join("");
+ $("#gruppen").innerHTML=klasse().g.map(g=>`<section><h2>${esc(g.t)}</h2>${/^Lernfit/.test(g.t)?'<p class="klein">Regel: Ein Thema wird frei, sobald die passende Lernsituation behandelt ist.</p>':""}<div>${g.e.map(zeile).join("")}</div></section>`).join("");
+ $("#sicht").innerHTML=klasse().g.map(g=>{const o=g.e.filter(offen);return `<div><h3>${esc(g.t)}</h3>${o.length?`<ul>${o.map(x=>`<li>${esc(x.n)}</li>`).join("")}</ul>`:'<p class="klein">Nichts offen.</p>'}</div>`;}).join("");
+ const p=prot();$("#prot").innerHTML=p.length?`<table><tr><th>Datum</th><th>Stand</th><th>Einheit</th></tr>${[...p].reverse().map(q=>`<tr><td>${datum(q.zeit)}, ${uhr(q.zeit)}</td><td>${q.offen?"offen":"gesperrt"}</td><td>${esc(name(q.id))}</td></tr>`).join("")}</table><button class="btn" id="kopie">Protokoll kopieren</button>`:'<p class="klein" style="margin-top:8px">Noch nichts geschaltet.</p>';
+}
+document.addEventListener("click",async e=>{
+ const s=e.target.closest(".schalter");if(s)return schalten(s.dataset.id,s);
+ const k=e.target.closest("[data-k]");if(k){K=k.dataset.k;try{localStorage.setItem(SP+"-klasse",K)}catch(x){}zeichnen();$(`[data-k="${K}"]`).focus();return;}
+ if(e.target.id==="kopie"){try{await navigator.clipboard.writeText(text());e.target.textContent="Kopiert";}catch(x){if(!$("#prot textarea"))$("#prot").insertAdjacentHTML("beforeend",'<textarea readonly aria-label="Protokoll zum Kopieren"></textarea>');$("#prot textarea").value=text();$("#prot textarea").select();}}
+});
+/* ---------- Start: Link aus der E-Mail (Einladung oder Zurücksetzen) oder normale Anmeldung ---------- */
+try{const k=localStorage.getItem(SP+"-klasse");if(KLASSEN.some(x=>x.k===k))K=k;}catch(e){}
+function start(){
+ const h=new URLSearchParams(location.hash.slice(1)), da=h.has("access_token")||h.has("error")||h.has("error_code");
+ if(da)history.replaceState(null,"",location.pathname);
+ if(h.get("access_token")&&/^(recovery|invite)$/.test(h.get("type")||"")){rec=h.get("access_token");melden("");return zeige("neu");}
+ if(da){zeige("mail");return melden("Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.");}
+ laden();
+}
+window.addEventListener("hashchange",()=>{if(/access_token|error/.test(location.hash))start();});
+start();
+</script>
+</body>
+</html>
