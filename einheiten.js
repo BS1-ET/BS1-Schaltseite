@@ -5,14 +5,17 @@ const KLASSEN=[
  {k:"eeg11",n:"EEG 11",g:[
   {t:"Lernsituationen",e:[
    {id:"EEG11-SG-01-Netzteil-Tuersprechanlage",n:"SG 01 · Netzteil der Türsprechanlage",z:"passendes Lernfit-Thema: SG 3",offen:true},
-   {id:"EEG11-IET-01-Schadensfall-Vereinsheim",n:"IET 01 · Stromschlag im Vereinsheim"}]},
+   {id:"EEG11-IET-01-Schadensfall-Vereinsheim",n:"IET 01 · Stromschlag im Vereinsheim",z:"passende Lernfit-Themen: IET 3 bis 5"}]},
   {t:"Lernfit SG",e:[
    {id:"EEG11-SG-Lernfit:ws",n:"Thema 1 · Wechselspannung",offen:true},
    {id:"EEG11-SG-Lernfit:hl",n:"Thema 2 · Halbleiter und Diode",offen:true},
    {id:"EEG11-SG-Lernfit:nt",n:"Thema 3 · Netzteil der Türsprechanlage",z:"gehört zu SG 01",offen:true}]},
   {t:"Lernfit IET",e:[
    {id:"EEG11-IET-Lernfit:ld",n:"Thema 1 · Leitungen verlegen und dimensionieren",offen:true},
-   {id:"EEG11-IET-Lernfit:gf",n:"Thema 2 · Gefahren des elektrischen Stroms",offen:true}]}]},
+   {id:"EEG11-IET-Lernfit:gf",n:"Thema 2 · Gefahren des elektrischen Stroms",offen:true},
+   {id:"EEG11-IET-Lernfit:ns",n:"Thema 3 · Netzsysteme",z:"gehört zu IET 01"},
+   {id:"EEG11-IET-Lernfit:ab",n:"Thema 4 · Abschaltbedingungen von Überstromschutzorganen",z:"gehört zu IET 01"},
+   {id:"EEG11-IET-Lernfit:rcd",n:"Thema 5 · RCD und Schutzmaßnahmen",z:"gehört zu IET 01"}]}]},
  {k:"eie11",n:"EIE 11",g:[
   {t:"Lernfit SG",e:[
    {id:"EIE11-SG-Lernfit:ws",n:"Thema 1 · Wechselspannung",offen:true},
