@@ -55,7 +55,10 @@ const KLASSEN=[
   {t:"Elektrotechnik (EL)",e:[
    {id:"TFE1-EL-01-Wohnwagen",n:"LS EL 1 · Zusatzverbraucher im Wohnwagen",offen:true},
    {id:"TFE1-EL-02-Sensor-Spannungsteiler",n:"LS EL 2 · Fehlersuche-Challenge bei SensoTec",offen:true},
-   {id:"TFE1-EL-03-Induktiver-Sensor",n:"LS EL 3 · Welcher Sensor für das Getriebe?",offen:true}]},
+   {id:"TFE1-EL-03-Induktiver-Sensor",n:"LS EL 3 · Welcher Sensor für das Getriebe?",offen:true},
+   {id:"TFE1-EL-01-Bordnetz-K27",n:"LS EL 1 (K-27) · Das 12-V-Bordnetz des Spenderfahrzeugs",z:"ab Schuljahr 2027/28"},
+   {id:"TFE1-EL-02-Fehlerfaelle-K27",n:"LS EL 2 (K-27) · Fehlerfälle am K-27",z:"ab Schuljahr 2027/28"},
+   {id:"TFE1-EL-03-Drehzahlsensor-K27",n:"LS EL 3 (K-27) · Kein Signal im Stillstand",z:"ab Schuljahr 2027/28"}]},
   {t:"Elektronik (EK)",e:[
    {id:"TFE1-EK-01-LED-Ruecklicht",n:"LS EK 1 · LED-Rücklicht funktioniert nicht",offen:true},
    {id:"TFE1-EK-02-Gleichrichter",n:"LS EK 2 · Gleichrichterschaltung analysieren",offen:true},
