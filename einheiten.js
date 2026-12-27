@@ -75,7 +75,9 @@ const KLASSEN=[
    {id:"TFE1-EK-07-MOSFET-Leistungselektronik",n:"LS EK 7 · MOSFET-Schalter in der Leistungselektronik",offen:true},
    {id:"TFE1-EK-08-Schaltkreisfamilien",n:"LS EK 8 · Schaltkreisfamilien vergleichen",offen:true}]},
   {t:"Steuerungs- und Regelungstechnik (SuR)",e:[
-   {id:"TFE1-SuR-02-Skilift",n:"LS SuR 2 · Skilift-Steuerung (LS 1 bis 5)",z:"passende Lern-App: SuR · Skilift-Steuerung"}]},
+   {id:"TFE1-SuR-02-Skilift",n:"LS SuR 2 · Skilift-Steuerung (LS 1 bis 5)",z:"passende Lern-App: SuR · Skilift-Steuerung"},
+   {id:"TFE1-SuR-02-Projekt-K27",n:"LS SuR 2 (K-27) · Projekt K-27: vom Taster zur Fahrtrichtung",z:"ab Schuljahr 2027/28"},
+   {id:"TFE1-SuR-03-Ladeklappe-Vorladung",n:"LS SuR 3 (K-27) · Ladeklappe und Vorladung",z:"ab Schuljahr 2027/28"}]},
   {t:"Lern-Apps",e:[
    {id:"TFE1-SuR-Skilift-Steuerung",n:"SuR · Skilift-Steuerung",z:"gehört zu LS SuR 2",offen:true},
    {id:"TFE-Eingangstest",n:"Diagnostischer Eingangstest",offen:true}]}]}
